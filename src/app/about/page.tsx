@@ -36,60 +36,103 @@ export default function AboutPage() {
           <Breadcrumbs items={[{ label: 'About ScaleMint' }]} />
         </div>
 
-        {/* Hero Section */}
-        <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4">
-            <span>Our Mission & Company</span>
+        {/* Section 1: Who We Are & Section 2: Our Mission (Styled in ScaleMint Dark Navy/Emerald Theme) */}
+        <div className="mb-20 rounded-3xl bg-[#090f1d] text-white shadow-2xl overflow-hidden border border-white/10">
+          {/* Part 1: Who We Are (1st Pic) */}
+          <div className="p-8 sm:p-14 lg:p-16 border-b border-white/10 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-4 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+              <span>— Who We Are</span>
+            </div>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15] max-w-3xl">
+              An official TikTok agency,{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300">
+                global by design
+              </span>
+            </h1>
+            <p className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+              ScaleMint is a specialized partner within the TikTok ecosystem, providing verified agency ad accounts and growth solutions to businesses across Europe, the Middle East, and beyond.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Building the Financial Backbone for TikTok Advertising
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
-            ScaleMint was founded by performance engineers and media buying veterans who experienced firsthand the agony of frozen ad accounts, rejected payment cards, and fragmented cash flows.
-          </p>
-        </div>
 
-        {/* Narrative Section */}
-        <div className="mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6 text-sm text-slate-300 leading-relaxed">
-            <h2 className="text-2xl font-bold text-white tracking-tight">
-              Why We Built ScaleMint
+          {/* Part 2: Our Mission (2nd Pic) */}
+          <div className="p-8 sm:p-14 lg:p-16 bg-[#070b16]/70">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-4 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+              <span>— Our Mission</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-8">
+              Built on data, execution, and trust
             </h2>
-            <p>
-              When media teams scale daily TikTok ad spend from thousands to tens of thousands, the biggest bottleneck is rarely creative ideation—it is infrastructure. Standard commercial credit cards trigger false-positive anti-fraud triggers. Sudden account halts destroy TikTok machine-learning optimization curves.
-            </p>
-            <p>
-              ScaleMint solves this with dedicated account provisioning, centralized treasury liquidity, and autonomous balance replenishment. We provide performance agencies with the stability usually reserved for Fortune 500 media conglomerates.
-            </p>
-            <div className="p-4 rounded-xl bg-[#090f1d] border border-emerald-500/30 flex items-start gap-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-              <p className="text-xs text-slate-300">
-                <span className="font-bold text-white">Our Commitment: </span>
-                Every account provisioned through ScaleMint complies strictly with applicable platform policies and legal standards. We champion clean media buying and zero dark patterns.
-              </p>
-            </div>
-          </div>
 
-          <div className="p-8 rounded-2xl bg-[#0a0f1e] border border-white/10 shadow-2xl relative overflow-hidden">
-            <div className="text-xs font-mono text-emerald-400 uppercase tracking-widest mb-4">
-              ScaleMint Architecture Stack
-            </div>
-            <div className="space-y-3 font-mono text-xs">
-              <div className="p-3 rounded-lg bg-[#0e1629] border border-white/5 flex items-center justify-between">
-                <span className="text-slate-300">Frontend Presentation:</span>
-                <span className="text-white font-bold">Next.js 16 + TypeScript</span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              {/* Left Column: Narrative & Checkmarks */}
+              <div className="lg:col-span-7 space-y-6 text-sm sm:text-base text-slate-300 leading-relaxed">
+                <p>
+                  We combine data-driven insight, hands-on execution, and creative strategy to help brands reach the right audience, raise conversion rates, and optimize advertising costs.
+                </p>
+                <p>
+                  With ScaleMint, businesses do not just run ads — they gain a real competitive advantage on one of the fastest-growing digital platforms today.
+                </p>
+
+                <div className="pt-2 space-y-3">
+                  <div className="flex items-center gap-3 text-slate-200 text-sm font-medium">
+                    <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold text-xs shrink-0">
+                      ✓
+                    </span>
+                    <span>One brand, consistent across every global market</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-slate-200 text-sm font-medium">
+                    <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold text-xs shrink-0">
+                      ✓
+                    </span>
+                    <span>Transparent operations and accountable campaign delivery</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-slate-200 text-sm font-medium">
+                    <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold text-xs shrink-0">
+                      ✓
+                    </span>
+                    <span>A connected, one-stop ecosystem of solutions</span>
+                  </div>
+                </div>
               </div>
-              <div className="p-3 rounded-lg bg-[#0e1629] border border-white/5 flex items-center justify-between">
-                <span className="text-slate-300">Backend API Services:</span>
-                <span className="text-emerald-400 font-bold">Python FastAPI Engine</span>
-              </div>
-              <div className="p-3 rounded-lg bg-[#0e1629] border border-white/5 flex items-center justify-between">
-                <span className="text-slate-300">Database & Security Vault:</span>
-                <span className="text-teal-300 font-bold">Supabase PostgreSQL</span>
-              </div>
-              <div className="p-3 rounded-lg bg-[#0e1629] border border-white/5 flex items-center justify-between">
-                <span className="text-slate-300">Network Isolation:</span>
-                <span className="text-white font-bold">Dedicated Residential Subnets</span>
+
+              {/* Right Column: 4 Big Metric Numbers */}
+              <div className="lg:col-span-5 grid grid-cols-2 gap-8 sm:gap-10 p-6 sm:p-8 rounded-2xl bg-[#0b1224] border border-white/10 shadow-xl">
+                <div>
+                  <div className="text-4xl sm:text-5xl font-black text-white tracking-tight">
+                    8+
+                  </div>
+                  <div className="text-xs font-semibold text-slate-400 mt-1">
+                    Years of experience
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-4xl sm:text-5xl font-black text-white tracking-tight">
+                    5,000+
+                  </div>
+                  <div className="text-xs font-semibold text-slate-400 mt-1">
+                    Accounts delivered
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-4xl sm:text-5xl font-black text-white tracking-tight">
+                    2,000+
+                  </div>
+                  <div className="text-xs font-semibold text-slate-400 mt-1">
+                    Clients served
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-4xl sm:text-5xl font-black text-emerald-400 tracking-tight">
+                    $50M+
+                  </div>
+                  <div className="text-xs font-semibold text-slate-400 mt-1">
+                    Ad spend / year
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -133,10 +176,10 @@ export default function AboutPage() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/open-account"
+              href="/login"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20"
             >
-              <span>Apply for Account Access</span>
+              <span>Login to Portal</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link

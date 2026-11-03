@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Headphones, Zap } from 'lucide-react';
+import { ShieldCheck, Headphones, Zap } from 'lucide-react';
 
 export const CtaBanner: React.FC = () => {
   return (
@@ -29,18 +29,10 @@ export const CtaBanner: React.FC = () => {
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
-                href="/open-account"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 hover:from-emerald-400 hover:to-teal-300 transition-all duration-200 shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5"
-              >
-                <span>Open Account</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-200 bg-white/5 hover:bg-white/10 border border-white/15 hover:border-emerald-500/40 transition-all duration-200 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 hover:from-emerald-400 hover:to-teal-300 transition-all duration-200 shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5"
               >
-                <Headphones className="w-4 h-4 text-emerald-400" />
+                <Headphones className="w-4 h-4" />
                 <span>Talk to Sales</span>
               </Link>
             </div>

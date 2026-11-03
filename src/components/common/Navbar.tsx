@@ -21,8 +21,6 @@ export const Navbar: React.FC = () => {
 
   // Nav items configuration
   const navLinks = [
-    { label: 'Bulk Accounts', href: '/bulk-accounts' },
-    { label: 'Aged Accounts', href: '/aged-accounts' },
     { label: 'Why ScaleMint', href: '/why-scalemint' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
@@ -75,15 +73,9 @@ export const Navbar: React.FC = () => {
           <div className="hidden sm:flex items-center gap-3">
             <Link
               href="/login"
-              className="text-sm font-medium text-slate-300 hover:text-white px-3.5 py-2 transition-colors"
-            >
-              Login
-            </Link>
-            <Link
-              href="/open-account"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 hover:from-emerald-400 hover:to-teal-300 transition-all duration-200 shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/30"
             >
-              <span>Open Account</span>
+              <span>Login</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -91,10 +83,10 @@ export const Navbar: React.FC = () => {
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center gap-2">
             <Link
-              href="/open-account"
+              href="/login"
               className="px-3 py-1.5 rounded-md text-xs font-semibold bg-emerald-500 text-slate-950"
             >
-              Apply
+              Login
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -134,17 +126,10 @@ export const Navbar: React.FC = () => {
             <Link
               href="/login"
               onClick={() => setIsOpen(false)}
-              className="w-full text-center py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white border border-white/10 hover:bg-white/5 transition-colors"
-            >
-              Sign In to Agency Portal
-            </Link>
-            <Link
-              href="/open-account"
-              onClick={() => setIsOpen(false)}
               className="w-full text-center py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 hover:opacity-95 transition-opacity flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20"
             >
               <ShieldCheck className="w-4 h-4" />
-              <span>Open Ad Account</span>
+              <span>Login to Portal</span>
             </Link>
           </div>
         </div>

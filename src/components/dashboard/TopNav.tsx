@@ -54,12 +54,12 @@ export const TopNav: React.FC<TopNavProps> = ({
 
       {/* Right: Actions, Notifications, User Profile */}
       <div className="flex items-center gap-3">
-        {/* Quick link to ad accounts */}
+        {/* Quick link to wallet */}
         <Link
-          href="/dashboard/funding-requests"
+          href="/dashboard/wallet"
           className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-colors shadow-sm"
         >
-          <span>Request Funding</span>
+          <span>Top Up Balance</span>
         </Link>
 
         {/* Notifications Icon */}

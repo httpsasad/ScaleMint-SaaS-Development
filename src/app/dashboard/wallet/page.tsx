@@ -6,23 +6,12 @@ import {
   Wallet, 
   ArrowUpRight, 
   History, 
-  ShieldCheck, 
-  Building, 
-  Coins, 
-  Copy, 
-  Check 
+  ShieldCheck 
 } from 'lucide-react';
 import { DEMO_WALLET } from '@/lib/supabase/demo-data';
 
 export default function WalletPage() {
   const wallet = DEMO_WALLET;
-  const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
-
-  const handleCopy = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
-  };
 
   return (
     <div className="space-y-8">
@@ -84,94 +73,9 @@ export default function WalletPage() {
             <div className="p-3.5 rounded-xl bg-white/5 border border-white/5">
               <div className="text-slate-400">Settlement Currency</div>
               <div className="text-white font-mono font-semibold mt-0.5">
-                USD / Multi-Currency Rails
+                USD
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Deposit Channels & Settlement Rails */}
-      <div>
-        <h2 className="text-base font-bold text-white mb-4">
-          Treasury Funding Channels
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Channel 1: Commercial Bank Wire */}
-          <div className="p-6 rounded-2xl bg-[#090f1d] border border-white/10 space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
-                  <Building className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-white">Commercial Bank Wire (SWIFT / Fedwire)</h3>
-                  <p className="text-[11px] text-slate-400">Same-day settlement for USD/EUR deposits</p>
-                </div>
-              </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">
-                &gt; $5,000
-              </span>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#0d1424] border border-white/5 space-y-2 text-xs">
-              <div className="flex justify-between">
-                <span className="text-slate-400">Beneficiary Bank:</span>
-                <span className="font-semibold text-white">JPMorgan Chase N.A. (Commercial)</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Routing Number (ABA):</span>
-                <span className="font-mono text-emerald-400">021000021</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Reference memo required:</span>
-                <span className="font-mono text-amber-300">SM-CLIENT-ACME</span>
-              </div>
-            </div>
-
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              Wire confirmations are reconciled to your treasury balance within 2 business hours of banking ledger credit.
-            </p>
-          </div>
-
-          {/* Channel 2: Stablecoin Settlement Rails */}
-          <div className="p-6 rounded-2xl bg-[#090f1d] border border-white/10 space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20 flex items-center justify-center">
-                  <Coins className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-white">Digital Stablecoin Rails (USDT / USDC)</h3>
-                  <p className="text-[11px] text-slate-400">Instant on-chain confirmation 24/7/365</p>
-                </div>
-              </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">
-                Instant 24/7
-              </span>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-[#0d1424] border border-white/5 space-y-2 text-xs">
-              <div className="flex justify-between items-center">
-                <span className="text-slate-400">USDT (TRC-20) Address:</span>
-                <button
-                  type="button"
-                  onClick={() => handleCopy('TX7vK9L2M4pQ8nJ3yR1wZ5tS6uB0xV9aF4', 'usdt')}
-                  className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 text-[11px]"
-                >
-                  {copiedKey === 'usdt' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                  <span>{copiedKey === 'usdt' ? 'Copied' : 'Copy'}</span>
-                </button>
-              </div>
-              <div className="font-mono text-[11px] text-slate-300 break-all bg-black/30 p-2 rounded">
-                TX7vK9L2M4pQ8nJ3yR1wZ5tS6uB0xV9aF4
-              </div>
-            </div>
-
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              Deposit transactions are staged under Deposit History. Treasury agents verify blockchain confirmation before crediting the balance.
-            </p>
           </div>
         </div>
       </div>

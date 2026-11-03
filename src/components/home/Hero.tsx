@@ -3,7 +3,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, ShieldCheck, Zap, Layers, RefreshCw, CheckCircle2, ChevronRight, Lock } from 'lucide-react';
-import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 
 export const Hero: React.FC = () => {
   return (
@@ -12,16 +11,6 @@ export const Hero: React.FC = () => {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-radial-glow pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Breadcrumb section on hero as requested */}
-        <div className="mb-6">
-          <Breadcrumbs
-            items={[
-              { label: 'Agency Platform' },
-              { label: 'TikTok Ad Account Operations' }
-            ]}
-          />
-        </div>
-
         {/* Top Feature Pill */}
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 mb-6 shadow-sm">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
@@ -46,10 +35,10 @@ export const Hero: React.FC = () => {
         {/* Hero CTAs */}
         <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
           <Link
-            href="/open-account"
+            href="/login"
             className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 hover:from-emerald-400 hover:to-teal-300 transition-all duration-200 shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/35 hover:-translate-y-0.5"
           >
-            <span>Open Account</span>
+            <span>Login</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
 

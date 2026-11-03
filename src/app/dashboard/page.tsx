@@ -10,8 +10,7 @@ import {
   ArrowUpRight, 
   AlertCircle, 
   RefreshCw, 
-  ChevronRight, 
-  TrendingUp 
+  ChevronRight 
 } from 'lucide-react';
 import { 
   DEMO_WALLET, 
@@ -68,11 +67,11 @@ export default function DashboardOverviewPage() {
           </button>
 
           <Link
-            href="/dashboard/funding-requests"
+            href="/dashboard/wallet"
             className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs hover:from-emerald-400 hover:to-teal-300 transition-all shadow-md shadow-emerald-500/20 flex items-center gap-1.5"
           >
             <ArrowUpRight className="w-4 h-4" />
-            <span>New Funding Request</span>
+            <span>Top Up Balance</span>
           </Link>
         </div>
       </div>
@@ -85,12 +84,12 @@ export default function DashboardOverviewPage() {
         </div>
       )}
 
-      {/* 4 Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* 3 Metric Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Card 1: Available Wallet Balance */}
         <div className="p-5 rounded-2xl bg-[#090f1d] border border-white/10 relative overflow-hidden group hover:border-emerald-500/30 transition-all">
           <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-            <span>Available Treasury Balance</span>
+            <span>Available Balance</span>
             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
               <Wallet className="w-4 h-4" />
             </div>
@@ -98,12 +97,9 @@ export default function DashboardOverviewPage() {
           <div className="text-2xl font-black text-white tracking-tight">
             ${wallet.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}
           </div>
-          <div className="mt-2 flex items-center justify-between text-[11px]">
-            <span className="text-emerald-400 font-medium flex items-center gap-1">
-              <TrendingUp className="w-3 h-3" />
-              <span>Multi-Currency Rails</span>
-            </span>
-            <span className="text-slate-400 font-mono text-[10px]">
+          <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Currency</span>
+            <span className="text-slate-300 font-mono text-[10px]">
               {wallet.currency}
             </span>
           </div>
@@ -141,25 +137,6 @@ export default function DashboardOverviewPage() {
             <span className="text-emerald-400">7.5% Server Recalculated</span>
             <Link href="/dashboard/funding-requests" className="hover:underline text-slate-300">
               View All &rarr;
-            </Link>
-          </div>
-        </div>
-
-        {/* Card 4: Recent Transactions */}
-        <div className="p-5 rounded-2xl bg-[#090f1d] border border-white/10 relative overflow-hidden group hover:border-emerald-500/30 transition-all">
-          <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-            <span>Recent Activity Volume</span>
-            <div className="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
-              <Receipt className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-2xl font-black text-white tracking-tight">
-            {transactions.length} Ledger Events
-          </div>
-          <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
-            <span className="text-emerald-400 font-mono">Audit Synced</span>
-            <Link href="/dashboard/transactions" className="hover:underline text-slate-300">
-              Ledger &rarr;
             </Link>
           </div>
         </div>

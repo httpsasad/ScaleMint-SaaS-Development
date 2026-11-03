@@ -2,49 +2,18 @@ import React from 'react';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { 
-  XCircle, 
-  CheckCircle2, 
   ArrowRight, 
   ShieldCheck, 
   Zap, 
   Lock, 
-  Coins 
+  Coins,
+  BarChart3,
+  Trophy,
+  Users,
+  Target
 } from 'lucide-react';
 
 export default function WhyScaleMintPage() {
-  const comparisonData = [
-    {
-      criterion: 'Account Provisioning',
-      adhoc: 'Fragmented manual setups with high risk of initial profile ban.',
-      scalemint: 'Pre-isolated enterprise containers with dedicated residential proxy pairing.'
-    },
-    {
-      criterion: 'Balance Replenishment',
-      adhoc: 'Manual credit card swipes causing frequent card processor blocks and campaign stalls.',
-      scalemint: 'Central multi-currency treasury with autonomous top-up thresholds.'
-    },
-    {
-      criterion: 'Credential Security',
-      adhoc: 'Shared plaintext passwords in spreadsheets with zero access tracking.',
-      scalemint: 'Encrypted Role-Based Access Control (RBAC); media buyers never see raw payment cards.'
-    },
-    {
-      criterion: 'Incident Recovery',
-      adhoc: 'Capital trapped for weeks in flagged accounts while waiting on customer support.',
-      scalemint: 'Standby warm reserve accounts ready for instant traffic redirection; instant balance rebalancing.'
-    },
-    {
-      criterion: 'Currency Flexibility',
-      adhoc: 'Heavy forex exchange markups and bank cross-border transaction fees.',
-      scalemint: 'Direct multi-currency rails (USD, EUR, GBP) with zero hidden currency penalty spreads.'
-    },
-    {
-      criterion: 'Spend Telemetry',
-      adhoc: 'Messy manual receipts, delayed exports, and missing client invoices.',
-      scalemint: 'Audit-ready itemized ledger with penny-precision exports and webhook support.'
-    }
-  ];
-
   return (
     <div className="py-12 bg-grid-pattern relative">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-radial-glow pointer-events-none" />
@@ -64,52 +33,136 @@ export default function WhyScaleMintPage() {
             Why Leading Media Teams Choose ScaleMint
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
-            In media buying, operational latency kills profitability. Compare traditional ad-hoc account operations with ScaleMint&apos;s institutional advertising infrastructure.
+            In media buying, operational latency kills profitability. Explore our institutional advertising infrastructure engineered for high-growth agencies.
           </p>
         </div>
 
-        {/* Architectural Comparison Matrix */}
-        <div className="mb-20 rounded-2xl bg-[#090f1d] border border-white/10 shadow-2xl overflow-hidden">
-          <div className="p-6 sm:p-8 border-b border-white/10">
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Direct Architectural Comparison
+        {/* Why Advertisers Choose Us (Styled in ScaleMint Dark Navy/Emerald Theme) */}
+        <div className="mb-20 rounded-3xl bg-[#090f1d] text-white p-6 sm:p-12 lg:p-16 shadow-2xl overflow-hidden relative border border-white/10">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+
+          {/* Eyebrow & Main Headings */}
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 relative z-10">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+              <span>— Why Advertisers Choose Us</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+              Scale faster. Advertise smarter.{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300">
+                Grow without limits.
+              </span>
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
-              How our dedicated platform protects cash flow, campaign momentum, and team efficiency.
+            <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
+              Everything you need to launch and scale TikTok campaigns across global markets — backed by a team that&apos;s done it 3,000+ times.
             </p>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-white/10 bg-[#0e1629] text-xs font-bold uppercase tracking-wider text-slate-300">
-                  <th className="py-4 px-6">Operational Vector</th>
-                  <th className="py-4 px-6 text-rose-400/90 bg-rose-950/10">Ad-Hoc Manual Management</th>
-                  <th className="py-4 px-6 text-emerald-400 bg-emerald-950/20">ScaleMint Platform</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5 text-xs sm:text-sm">
-                {comparisonData.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="py-4 px-6 font-semibold text-white">
-                      {row.criterion}
-                    </td>
-                    <td className="py-4 px-6 text-slate-400 bg-rose-950/5">
-                      <div className="flex items-start gap-2.5">
-                        <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                        <span>{row.adhoc}</span>
-                      </div>
-                    </td>
-                    <td className="py-4 px-6 text-slate-200 bg-emerald-950/10 font-medium">
-                      <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{row.scalemint}</span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          {/* Cards Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch relative z-10">
+            {/* Left Featured Card (Dark gradient) */}
+            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-b from-[#10182c] to-[#070b16] text-white p-7 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-hidden border border-emerald-500/30">
+              <div className="relative z-10">
+                {/* Icon badge */}
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500/20 to-teal-500/30 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
+                  <BarChart3 className="w-5 h-5" />
+                </div>
+
+                <div className="text-sm font-semibold text-slate-300">
+                  Enterprise-grade ad management
+                </div>
+
+                <div className="text-4xl sm:text-5xl font-black text-white tracking-tight mt-2">
+                  $50M+
+                </div>
+
+                <p className="mt-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Managing and optimizing over $50 million in ad spend — ensuring account safety and outstanding ROI at scale. Your budget is in proven hands.
+                </p>
+              </div>
+
+              {/* Bottom Metrics */}
+              <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 gap-4 relative z-10">
+                <div>
+                  <div className="text-2xl font-black text-white tracking-tight">
+                    99.2%
+                  </div>
+                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+                    Uptime
+                  </div>
+                </div>
+                <div>
+                  <div className="text-2xl font-black text-emerald-400 tracking-tight">
+                    &lt;2h
+                  </div>
+                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+                    Avg Response
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right 4 Cards Grid (2x2) */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {/* Card 1: Proven performance */}
+              <div className="p-6 rounded-2xl bg-[#0b1224] border border-white/10 hover:border-emerald-500/30 shadow-sm transition-all flex flex-col justify-between">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center mb-4">
+                    <Trophy className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-bold text-white">
+                    Proven performance
+                  </h3>
+                  <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+                    3,000+ real-world projects over 8 years — continuously optimized, always delivering industry-leading results.
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 2: Trusted by thousands */}
+              <div className="p-6 rounded-2xl bg-[#0b1224] border border-white/10 hover:border-emerald-500/30 shadow-sm transition-all flex flex-col justify-between">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20 flex items-center justify-center mb-4">
+                    <Users className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-bold text-white">
+                    Trusted by thousands
+                  </h3>
+                  <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+                    2,000+ enterprise clients chose us as their long-term partner, built on trust and consistent value.
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 3: Speed & reliability */}
+              <div className="p-6 rounded-2xl bg-[#0b1224] border border-white/10 hover:border-emerald-500/30 shadow-sm transition-all flex flex-col justify-between">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center justify-center mb-4">
+                    <Zap className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-bold text-white">
+                    Speed &amp; reliability
+                  </h3>
+                  <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+                    Fast, precise, proactive operations — timely responses and real-time, data-driven optimization.
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 4: TikTok-first expertise */}
+              <div className="p-6 rounded-2xl bg-[#0b1224] border border-white/10 hover:border-emerald-500/30 shadow-sm transition-all flex flex-col justify-between">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center mb-4">
+                    <Target className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-bold text-white">
+                    TikTok-first expertise
+                  </h3>
+                  <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+                    A platform-native team with deep knowledge of trends, buyer behavior, and TikTok-standard execution.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -165,10 +218,10 @@ export default function WhyScaleMintPage() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/open-account"
+              href="/login"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20"
             >
-              <span>Open an Account</span>
+              <span>Login to Platform</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link

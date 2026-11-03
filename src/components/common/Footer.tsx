@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ScaleMintLogo } from './Logo';
-import { Shield, Lock, Activity, ArrowUpRight } from 'lucide-react';
+import { Shield, Lock, Activity } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const pathname = usePathname();
@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-gradient-to-b from-emerald-500/5 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-4">
             <ScaleMintLogo size="md" />
@@ -37,35 +37,6 @@ export const Footer: React.FC = () => {
                 Isolated Tenancy
               </span>
             </div>
-          </div>
-
-          {/* Solutions Column */}
-          <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
-              Solutions
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/bulk-accounts" className="hover:text-emerald-400 transition-colors inline-flex items-center gap-1">
-                  Bulk Ad Accounts
-                </Link>
-              </li>
-              <li>
-                <Link href="/aged-accounts" className="hover:text-emerald-400 transition-colors inline-flex items-center gap-1">
-                  Aged Seasoned Accounts
-                </Link>
-              </li>
-              <li>
-                <Link href="/why-scalemint" className="hover:text-emerald-400 transition-colors">
-                  Why ScaleMint
-                </Link>
-              </li>
-              <li>
-                <Link href="/open-account" className="hover:text-emerald-400 transition-colors">
-                  Agency Onboarding
-                </Link>
-              </li>
-            </ul>
           </div>
 
           {/* Company Column */}
@@ -88,15 +59,6 @@ export const Footer: React.FC = () => {
                 <Link href="/login" className="hover:text-emerald-400 transition-colors">
                   Client Portal
                 </Link>
-              </li>
-              <li>
-                <a
-                  href="#workflow"
-                  className="hover:text-emerald-400 transition-colors inline-flex items-center gap-1"
-                >
-                  Funding Architecture
-                  <ArrowUpRight className="w-3 h-3 text-slate-500" />
-                </a>
               </li>
             </ul>
           </div>

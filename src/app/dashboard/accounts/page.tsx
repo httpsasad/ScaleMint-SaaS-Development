@@ -1,18 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { 
   Layers, 
   Search, 
   Clock, 
-  ArrowUpRight, 
   ShieldCheck, 
   CheckCircle2, 
   AlertCircle, 
   PauseCircle, 
-  XCircle,
-  Network
+  XCircle
 } from 'lucide-react';
 import { DEMO_ACCOUNTS } from '@/lib/supabase/demo-data';
 import { AccountStatus } from '@/types/dashboard';
@@ -74,17 +71,9 @@ export default function AdvertisingAccountsPage() {
             <span>Assigned Advertising Accounts</span>
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Accounts assigned directly to your organization with isolated proxy configurations and live balance telemetry.
+            Accounts assigned directly to your organization with live synchronization.
           </p>
         </div>
-
-        <Link
-          href="/dashboard/funding-requests"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs hover:from-emerald-400 hover:to-teal-300 transition-all shadow-md shadow-emerald-500/20"
-        >
-          <ArrowUpRight className="w-4 h-4" />
-          <span>Allocate Funds</span>
-        </Link>
       </div>
 
       {/* Filter and Search Bar */}
@@ -140,10 +129,7 @@ export default function AdvertisingAccountsPage() {
                   <th className="py-3.5 px-5">Account Name & Platform</th>
                   <th className="py-3.5 px-4">Account ID</th>
                   <th className="py-3.5 px-4">Status</th>
-                  <th className="py-3.5 px-4">Current Ad Balance</th>
-                  <th className="py-3.5 px-4">Last Sync</th>
-                  <th className="py-3.5 px-4">Proxy Cluster</th>
-                  <th className="py-3.5 px-5 text-right">Action</th>
+                  <th className="py-3.5 px-5">Last Sync</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
@@ -159,29 +145,11 @@ export default function AdvertisingAccountsPage() {
                     <td className="py-4 px-4">
                       {getStatusBadge(acc.status)}
                     </td>
-                    <td className="py-4 px-4 font-mono font-bold text-white text-sm">
-                      ${acc.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })} {acc.currency}
-                    </td>
-                    <td className="py-4 px-4 text-slate-400">
+                    <td className="py-4 px-5 text-slate-400">
                       <div className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-slate-500" />
                         <span>{new Date(acc.last_synced_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} UTC</span>
                       </div>
-                    </td>
-                    <td className="py-4 px-4 text-slate-400 font-mono text-[11px]">
-                      <div className="flex items-center gap-1.5">
-                        <Network className="w-3 h-3 text-emerald-500/70" />
-                        <span>{acc.proxy_cluster_id || 'Isolated'}</span>
-                      </div>
-                    </td>
-                    <td className="py-4 px-5 text-right">
-                      <Link
-                        href={`/dashboard/funding-requests?accountId=${acc.id}`}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 transition-all font-bold text-xs"
-                      >
-                        <span>Request Funds</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
                     </td>
                   </tr>
                 ))}

@@ -2,6 +2,16 @@
 
 ScaleMint is an enterprise-grade SaaS platform engineered for advertising account orchestration, financial ledger integrity, and automated funding workflows, designed specifically for high-velocity agencies, performance media buyers, and affiliate growth teams managing TikTok advertising at scale.
 
+## Screenshots
+
+> Public marketing pages running locally. The authenticated dashboard requires Supabase and is not shown.
+
+![ScaleMint home page](screenshots/01-home.png)
+![Bulk TikTok ad accounts page with batch configurator](screenshots/02-bulk-accounts.png)
+![Aged TikTok ad accounts page](screenshots/03-aged-accounts.png)
+![Why ScaleMint page](screenshots/04-why-scalemint.png)
+![Open-account application form](screenshots/05-open-account.png)
+
 ---
 
 ## 🚀 Key Platform Capabilities
